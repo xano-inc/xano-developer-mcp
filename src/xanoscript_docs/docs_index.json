@@ -1,5 +1,5 @@
 {
-  "version": "2.8.0",
+  "version": "2.11.0",
   "description": "Machine-readable index for XanoScript documentation (version mirrors version.json)",
 
   "topics": {
@@ -117,12 +117,19 @@
       "priority": 5,
       "aliases": ["db", "crud", "query", "sql"]
     },
+    "ai": {
+      "file": "ai.md",
+      "description": "Xano AI statements (credits only): ai.text.generate, ai.image.generate, ai.video.generate, ai.speech.generate, ai.speech.transcribe, ai.embedding.create, ai.rerank, ai.music.generate",
+      "applyTo": [],
+      "priority": 9,
+      "aliases": ["xano-ai", "ai-statements", "generate", "image-generation", "embeddings", "embedding", "rerank", "transcribe", "tts", "text-to-speech", "speech-to-text"]
+    },
     "agents": {
       "file": "agents.md",
       "description": "AI agent configuration with LLM providers and tools",
       "applyTo": ["ai/agent/*.xs"],
       "priority": 3,
-      "aliases": ["ai", "llm", "chatbot"]
+      "aliases": ["agent", "llm", "chatbot"]
     },
     "tools": {
       "file": "tools.md",
@@ -154,8 +161,8 @@
     },
     "unit-testing": {
       "file": "unit-testing.md",
-      "description": "Unit tests, mocks, and assertions within functions, APIs, and middleware",
-      "applyTo": ["function/**/*.xs", "api/**/*.xs", "middleware/*.xs"],
+      "description": "Unit tests, mocks, and assertions within functions, APIs, middleware, and MCP tools, prompts and resources",
+      "applyTo": ["function/**/*.xs", "api/**/*.xs", "middleware/*.xs", "ai/tool/*.xs", "ai/prompt/*.xs", "prompt/**/*.xs", "ai/resource/*.xs", "resource/**/*.xs"],
       "priority": 7,
       "aliases": ["tests", "unit-tests", "mocks", "assertions"]
     },
@@ -386,10 +393,10 @@
     "api_group": { "file": "apis.md" },
     "task": { "file": "tasks.md" },
     "agent": { "file": "agents.md", "tools": "tools.md" },
-    "tool": { "file": "tools.md", "mcp": "mcp-servers.md" },
+    "tool": { "file": "tools.md", "mcp": "mcp-servers.md", "testing": "unit-testing.md" },
     "mcp_server": { "file": "mcp-servers.md", "triggers": "triggers.md" },
-    "prompt": { "file": "prompts.md", "mcp": "mcp-servers.md" },
-    "resource": { "file": "resources.md", "mcp": "mcp-servers.md" },
+    "prompt": { "file": "prompts.md", "mcp": "mcp-servers.md", "testing": "unit-testing.md" },
+    "resource": { "file": "resources.md", "mcp": "mcp-servers.md", "testing": "unit-testing.md" },
     "table_trigger": { "file": "triggers.md", "section": "table-trigger" },
     "realtime_trigger": { "file": "triggers.md", "section": "realtime-trigger" },
     "workspace_trigger": { "file": "triggers.md", "section": "workspace-trigger" },
@@ -409,6 +416,15 @@
   "operations": {
     "realtime.publish": { "file": "realtime-v2.md" },
     "realtime.get_session": { "file": "realtime-v2.md" },
+    "ai.agent.run": { "file": "agents.md" },
+    "ai.text.generate": { "file": "ai.md" },
+    "ai.image.generate": { "file": "ai.md" },
+    "ai.video.generate": { "file": "ai.md" },
+    "ai.speech.generate": { "file": "ai.md" },
+    "ai.speech.transcribe": { "file": "ai.md" },
+    "ai.embedding.create": { "file": "ai.md" },
+    "ai.rerank": { "file": "ai.md" },
+    "ai.music.generate": { "file": "ai.md" },
     "mcp.elicit": { "file": "mcp-servers.md" },
     "mcp.progress": { "file": "mcp-servers.md" },
     "db.query": { "file": "database.md" },
@@ -514,6 +530,8 @@
     "email": ["integrations/utilities.md"],
     "scheduled_jobs": ["tasks.md"],
     "realtime": ["realtime.md", "triggers.md"],
-    "ai_agents": ["agents.md", "tools.md", "mcp-servers.md"]
+    "ai_agents": ["agents.md", "tools.md", "mcp-servers.md"],
+    "ai_generation": ["ai.md", "file-uploads.md"],
+    "embeddings": ["ai.md", "database.md", "tables.md"]
   }
 }
