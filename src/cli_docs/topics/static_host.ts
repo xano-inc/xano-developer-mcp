@@ -9,8 +9,7 @@ export const staticHostDoc: TopicDoc = {
 
 - **Static host**: A named hosting target in a workspace. Each host has a **dev** and a **prod** environment, each with its own URL.
 - **Build**: An uploaded snapshot of your site (a directory or zip). Builds are created with \`build push\` and deployed to an environment with \`deploy\`.
-- **Git config**: A host can optionally be linked to a git repository (\`edit --git-repo\` plus SSH keys).
-- **v1 vs v2 hosting**: v2 is instance-managed hosting. Older v1 hosts can be moved with \`static_host migrate\`.`,
+- **Git config**: A host can optionally be linked to a git repository (\`edit --git-repo\` plus SSH keys).`,
 
   ai_hints: `**Static hosting workflow:**
 1. Create a host once: \`xano static_host create my-app\`
@@ -227,27 +226,6 @@ export const staticHostDoc: TopicDoc = {
         "xano static_host deploy my-app --build_id 52 --env dev",
         "xano static_host deploy my-app --build_id 52 --env prod",
         "xano static_host deploy my-app --build_id 52 --env prod -o json"
-      ]
-    },
-    {
-      name: "static_host migrate",
-      description: "Migrate a static host to instance-managed (v2) hosting. Reparents the Ingress, verifies it, clears master, and marks the host v2. Migrates both environments unless --env is given.",
-      usage: "xano static_host migrate [static_host] [--all] [--env <dev|prod>] [--dry-run]",
-      args: [
-        { name: "static_host", required: false, description: "Static host name to migrate (omit when using --all)" }
-      ],
-      flags: [
-        { name: "all", type: "boolean", required: false, description: "Migrate every host still on v1 in the workspace" },
-        { name: "dry-run", type: "boolean", required: false, description: "List the hosts that would be migrated without changing anything" },
-        { name: "env", type: "string", required: false, description: "Which environment to migrate: dev or prod (migrates both if omitted)" },
-        { name: "workspace", short: "w", type: "string", required: false, description: "Workspace ID (optional if set in profile)" },
-        { name: "output", short: "o", type: "string", required: false, default: "summary", description: "Output format: summary or json" }
-      ],
-      examples: [
-        "xano static_host migrate my-app",
-        "xano static_host migrate my-app --env dev",
-        "xano static_host migrate --all --dry-run",
-        "xano static_host migrate --all"
       ]
     },
     {
